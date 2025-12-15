@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>characters message</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+    }
+
+    textarea {
+        width: 100%;
+        height: 120px;
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    #counter {
+        margin-top: 5px;
+        font-size: 14px;
+    }
+
+    #warning {
+        color: red;
+        font-size: 14px;
+        display: none;
+
+    }
+</style>
+</head>
+
+<body>
+
+    <label>Message (200 characters max):</label><br><br>
+
+    <textarea id="message" maxlength="200"></textarea>
+
+    <div  id="counter">0/200 characters</div>
+    <div  id="warning">Character limit reached!</div>
+
+    <script>
+        const textarea = document.getElementById("message");
+        const counter = document.getElementById("counter");
+        const warning = document.getElementById("warning");
+        const maxChars = 200;
+
+        textarea.addEventListener("input", () => {
+            const typedChars = textarea.value.length;
+            const remainingChars = maxChars - typedChars;
+
+            counter.textContent = `${typedChars}/${maxChars} characters`;
+
+            if (typedChars >= maxChars) {
+                warning.style.display = "block";
+            } else {
+                warning.style.display = "none";
+            }
+        });
+    </script>
+
+</body>
+
+</html>
